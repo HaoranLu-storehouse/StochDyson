@@ -1,0 +1,62 @@
+[
+  {
+    "nx": 800,
+    "domain": [
+      -10.0,
+      10.0
+    ],
+    "dx": 0.025000000000000355,
+    "dt": 0.0125,
+    "final_width": 0.22053166482530315,
+    "max_width_difference_from_analytic": 1.3566241463536244e-09,
+    "final_aligned_wavefunction_error": 1.6888455438830317e-05
+  },
+  {
+    "nx": 1600,
+    "domain": [
+      -10.0,
+      10.0
+    ],
+    "dx": 0.01249999999999929,
+    "dt": 0.0125,
+    "final_width": 0.22053166391998086,
+    "max_width_difference_from_analytic": 1.6508510947144117e-09,
+    "final_aligned_wavefunction_error": 5.989170967884278e-08
+  },
+  {
+    "nx": 3200,
+    "domain": [
+      -10.0,
+      10.0
+    ],
+    "dx": 0.006249999999999645,
+    "dt": 0.0125,
+    "final_width": 0.22053166391996581,
+    "max_width_difference_from_analytic": 1.6508661382363954e-09,
+    "final_aligned_wavefunction_error": 5.989170877596443e-08
+  },
+  {
+    "nx": 1600,
+    "domain": [
+      -10.0,
+      10.0
+    ],
+    "dx": 0.01249999999999929,
+    "dt": 0.00625,
+    "final_width": 0.22053166515808534,
+    "max_width_difference_from_analytic": 4.127466146641723e-10,
+    "final_aligned_wavefunction_error": 1.4973214931809305e-08
+  },
+  {
+    "nx": 2400,
+    "domain": [
+      -15.0,
+      15.0
+    ],
+    "dx": 0.01249999999999929,
+    "dt": 0.0125,
+    "final_width": 0.22053166392000603,
+    "max_width_difference_from_analytic": 1.6508259204073283e-09,
+    "final_aligned_wavefunction_error": 5.98917440820392e-08
+  }
+]

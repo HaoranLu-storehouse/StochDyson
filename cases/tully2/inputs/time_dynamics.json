@@ -1,0 +1,52 @@
+{
+  "config": {
+    "model": {
+      "kind": "tully2",
+      "parameters": {
+        "A": 0.1,
+        "B": 0.28,
+        "C": 0.015,
+        "D": 0.06,
+        "E0": 0.05
+      }
+    },
+    "grid": {
+      "xmin": -56.0,
+      "xmax": 80.0,
+      "nx": 3072,
+      "mass": 2000.0
+    },
+    "initial_state": {
+      "state_index": 0,
+      "x0": -10.0,
+      "p0": 20.0,
+      "sigma": 0.704
+    },
+    "algorithm": {
+      "mu_target": 0.3,
+      "dt_min": 0.5,
+      "dt_max": 8.0,
+      "scale": 6.0,
+      "floor": 0.0,
+      "clip_min": 1e-05,
+      "clip_max": 0.2,
+      "sampling_rate_policy": "operator_bound",
+      "rate_bound_safety": 1.0,
+      "gap_refine": true,
+      "eta_threshold": 0.2,
+      "refine_factor": 0.5,
+      "ntraj_hi": 400,
+      "ess_threshold": 0.6,
+      "resampling_enabled": true,
+      "base_edges": [],
+      "normalize_block_output": true
+    }
+  },
+  "end_time": 2000.0,
+  "reference_dt": 0.25,
+  "output_interval": 0.5,
+  "seed": 41220,
+  "budgets": [
+    400
+  ]
+}

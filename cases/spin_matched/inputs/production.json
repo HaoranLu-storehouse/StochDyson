@@ -1,0 +1,15 @@
+{
+  "spin_half_gap": 0.5,
+  "spin_flip_coupling": 0.25,
+  "poisson_rate": 0.4,
+  "block_duration": 0.05,
+  "final_time": 10.0,
+  "replicas": 128,
+  "paths_per_block": [
+    50,
+    100,
+    200,
+    400
+  ],
+  "seed_offset": 20261125
+}

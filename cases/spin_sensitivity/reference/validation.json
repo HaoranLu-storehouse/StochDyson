@@ -1,0 +1,241 @@
+{
+  "t_end_au": 50.0,
+  "coupling_au": 0.25,
+  "half_splitting_au": 0.5,
+  "reps": 64,
+  "initial_state": [
+    1.0,
+    0.0
+  ],
+  "seed": 20261127,
+  "matched_path_budgets": [
+    20000,
+    40000,
+    100000,
+    200000,
+    400000
+  ],
+  "equivalent_to_baseline": [
+    "reviewer",
+    "rate_040",
+    "block_0500"
+  ],
+  "rate_optimum": {
+    "rate": 14.575429840863373,
+    "mu": 0.7287714920431687,
+    "h": 0.05,
+    "orders": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "projection_weights": [
+      0.00014356220496985903,
+      0.7572255903225567,
+      0.00014861897368672624,
+      0.757220522050286,
+      0.00015078681896767612,
+      0.7572177062723622,
+      0.0001519914103342009,
+      0.7572159143823566,
+      0.00015275807107520225,
+      0.757214673827217,
+      0.0001532888882930966,
+      0.7572137640778619,
+      0.00015367818346428795,
+      0.7572130683817943,
+      0.00015397589740724277,
+      0.7572125191446151,
+      0.0001542109460015922,
+      0.7572120745217402,
+      0.00015440123097248582
+    ],
+    "stationarity_residual": -4.440892098500626e-16
+  },
+  "rate_sweep": [
+    "rate_010",
+    "rate_015",
+    "rate_020",
+    "rate_025",
+    "rate_040",
+    "rate_060",
+    "rate_080",
+    "rate_100",
+    "rate_200",
+    "rate_400",
+    "rate_800",
+    "rate_1200",
+    "rate_opt",
+    "rate_1900",
+    "rate_4000",
+    "rate_8000",
+    "rate_10000"
+  ],
+  "rate_plot": [
+    "rate_010",
+    "rate_040",
+    "rate_100",
+    "rate_800",
+    "rate_opt",
+    "rate_1900",
+    "rate_8000",
+    "rate_10000"
+  ],
+  "block_sweep": [
+    "block_0125",
+    "block_0200",
+    "block_0250",
+    "block_0400",
+    "block_0500",
+    "block_0625",
+    "block_1000",
+    "block_2000"
+  ],
+  "code_relative_to_run_dir": "..\\..\\..\\..\\code and data\\2D_Quantum\\tully_poisson_v1.py",
+  "core_sha256": "9bf71f9d4a6406bc7c8718dd35dbc491d05344bec38399d9bdad3b61f6c1cac9",
+  "spin_pes_sha256": "9ca7afb91d4ee46a7f8914426460ab6cab36ef428e5d8bf7cca79dde5f367d79",
+  "checks": {
+    "max_path_difference_vs_explicit_products": 2.274846706538671e-13,
+    "max_scaled_path_difference_vs_explicit_products": 3.638089827700161e-16,
+    "max_population_difference_vs_archived_grid_Exact": 5.236089339888395e-13,
+    "conditional_mean_checks": {
+      "baseline": {
+        "max_abs_residual_mean_error": 5.2123757619358394e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "rate_010": {
+        "max_abs_residual_mean_error": 5.502409233440461e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "rate_015": {
+        "max_abs_residual_mean_error": 5.025345118445918e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "rate_020": {
+        "max_abs_residual_mean_error": 4.991463102459834e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "rate_025": {
+        "max_abs_residual_mean_error": 4.987397069339104e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "rate_060": {
+        "max_abs_residual_mean_error": 5.034832310310587e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "rate_080": {
+        "max_abs_residual_mean_error": 5.057872398356419e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "rate_100": {
+        "max_abs_residual_mean_error": 5.025345339024423e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "block_0125": {
+        "max_abs_residual_mean_error": 2.2327906574464633e-17,
+        "max_abs_hybrid_expected_block_error": 1.7659918666312903e-14,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 1.3516675535769486e-11
+      },
+      "block_0200": {
+        "max_abs_residual_mean_error": 1.610111511160954e-17,
+        "max_abs_hybrid_expected_block_error": 1.851852005074761e-13,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 8.86062494461663e-11
+      },
+      "block_0250": {
+        "max_abs_residual_mean_error": 1.2015101028798681e-17,
+        "max_abs_hybrid_expected_block_error": 5.651364792802482e-13,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 2.1631270017883516e-10
+      },
+      "block_0400": {
+        "max_abs_residual_mean_error": 5.088247748565572e-18,
+        "max_abs_hybrid_expected_block_error": 5.925831006448057e-12,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 1.4173925719616988e-09
+      },
+      "block_0625": {
+        "max_abs_residual_mean_error": 6.385271061802724e-17,
+        "max_abs_hybrid_expected_block_error": 5.5187347747231996e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 8.44487203164313e-09
+      },
+      "block_1000": {
+        "max_abs_residual_mean_error": 2.2357464021756374e-17,
+        "max_abs_hybrid_expected_block_error": 5.786462975443385e-10,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 5.52851168989368e-08
+      },
+      "block_2000": {
+        "max_abs_residual_mean_error": 8.825845318561264e-17,
+        "max_abs_hybrid_expected_block_error": 1.8511171123725134e-08,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 8.799039307835739e-07
+      },
+      "rate_200": {
+        "max_abs_residual_mean_error": 5.0985310864459354e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "rate_400": {
+        "max_abs_residual_mean_error": 5.094465273158361e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "rate_800": {
+        "max_abs_residual_mean_error": 5.0985311977465855e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "rate_1200": {
+        "max_abs_residual_mean_error": 5.0903995155109154e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "rate_1900": {
+        "max_abs_residual_mean_error": 5.095820507173377e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "rate_4000": {
+        "max_abs_residual_mean_error": 5.091754693885553e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "rate_8000": {
+        "max_abs_residual_mean_error": 5.0985311977465855e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      },
+      "rate_10000": {
+        "max_abs_residual_mean_error": 5.095820507173377e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.459873680339103e-09
+      },
+      "rate_opt": {
+        "max_abs_residual_mean_error": 5.0958205627983055e-17,
+        "max_abs_hybrid_expected_block_error": 1.8084042943677936e-11,
+        "terminal_phase_aligned_error_at_exact_residual_mean": 3.4598736803391033e-09
+      }
+    },
+    "reviewer_pair_same_seed_identical_terminal_errors": true
+  }
+}

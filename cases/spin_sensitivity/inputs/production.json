@@ -1,0 +1,13 @@
+{
+  "final_time": 50.0,
+  "replicas": 64,
+  "random_seed": 20261127,
+  "total_paths": [
+    20000,
+    40000,
+    100000,
+    200000,
+    400000
+  ],
+  "bootstrap_replicates": 10000
+}

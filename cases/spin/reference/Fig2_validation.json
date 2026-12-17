@@ -1,0 +1,119 @@
+{
+  "model_parameters": {
+    "initial_sigma": 0.71,
+    "curvature": 0.9999999999999993,
+    "mass": 2000.0,
+    "spin_gap": 1.0,
+    "spin_coupling": 0.25,
+    "nuclear_frequency": 0.02236067977499789
+  },
+  "grid": {
+    "xmin": -10.0,
+    "xmax": 10.0,
+    "nx": 1600,
+    "mass": 2000.0
+  },
+  "blocks": 1000,
+  "time_end": 50.0,
+  "reference_dt": 0.0125,
+  "potential_evaluation": "analytic quadratic at the FFT nodes",
+  "algorithm": {
+    "mu_target": 0.3,
+    "dt_min": 0.01,
+    "dt_max": 0.05,
+    "scale": 6.0,
+    "floor": 0.0,
+    "clip_min": 1e-06,
+    "clip_max": 0.4,
+    "ntraj_hi": [
+      0,
+      10,
+      100,
+      200,
+      400
+    ],
+    "gap_refine": false,
+    "eta_threshold": 0.2,
+    "refine_factor": 0.5,
+    "ess_threshold": 0.6,
+    "resampling_enabled": false,
+    "normalize_block_output": true
+  },
+  "seed": 12345,
+  "source": {
+    "solver": "tully_poisson_v1.py",
+    "pes": "spin_two_level_reaction_coordinate.csv",
+    "solver_sha256": "9bf71f9d4a6406bc7c8718dd35dbc491d05344bec38399d9bdad3b61f6c1cac9",
+    "pes_sha256": "9ca7afb91d4ee46a7f8914426460ab6cab36ef428e5d8bf7cca79dde5f367d79"
+  },
+  "exact": {
+    "initial_width": 0.5020458146424488,
+    "final_width": 0.22053166391998086,
+    "max_width_error_analytic": 1.6508510947144117e-09,
+    "max_abs_x_mean": 1.7341683644643436e-14,
+    "max_pop_error_analytic": 4.08006961549745e-15,
+    "final_wave_error_analytic": 5.989170967884278e-08
+  },
+  "pp": {
+    "0": {
+      "final_width": 0.22053163841872953,
+      "max_width_error_analytic": 2.715210242754118e-08,
+      "max_pop_error_exact": 0.0002863231947863032,
+      "terminal_rms": 0.000376081495340294,
+      "phase_aligned_error_final": 0.0006509033205509442,
+      "ess_min": null,
+      "ess_median": null,
+      "max_output_norm_deviation": 6.661338147750939e-16,
+      "max_raw_block_norm_deviation": 7.810567585542216e-05,
+      "global_phase_alignment": -0.0013024384112980355
+    },
+    "10": {
+      "final_width": 0.22053163841693035,
+      "max_width_error_analytic": 2.7153901599463737e-08,
+      "max_pop_error_exact": 2.4334879457577063e-05,
+      "terminal_rms": 2.6579405664390667e-05,
+      "phase_aligned_error_final": 4.677563103100981e-05,
+      "ess_min": 0.9634852890181123,
+      "ess_median": 1.0,
+      "max_output_norm_deviation": 6.661338147750939e-16,
+      "max_raw_block_norm_deviation": 1.5092298916608016e-05,
+      "global_phase_alignment": 8.026804179313314e-06
+    },
+    "100": {
+      "final_width": 0.22053163841694318,
+      "max_width_error_analytic": 2.7153888776387802e-08,
+      "max_pop_error_exact": 1.4015047499399413e-05,
+      "terminal_rms": 1.1709808552433456e-05,
+      "phase_aligned_error_final": 1.7899412656547973e-05,
+      "ess_min": 0.9944650864830231,
+      "ess_median": 0.9999999999999993,
+      "max_output_norm_deviation": 6.661338147750939e-16,
+      "max_raw_block_norm_deviation": 2.5998863026899244e-06,
+      "global_phase_alignment": 6.820092343263836e-06
+    },
+    "200": {
+      "final_width": 0.22053163841694437,
+      "max_width_error_analytic": 2.715388758289805e-08,
+      "max_pop_error_exact": 6.980831269542964e-06,
+      "terminal_rms": 5.954571029492546e-06,
+      "phase_aligned_error_final": 6.268000169312304e-06,
+      "ess_min": 0.9965192383974609,
+      "ess_median": 0.9992982524880495,
+      "max_output_norm_deviation": 6.661338147750939e-16,
+      "max_raw_block_norm_deviation": 1.4325371013867993e-06,
+      "global_phase_alignment": 8.036145502132018e-06
+    },
+    "400": {
+      "final_width": 0.22053163841694226,
+      "max_width_error_analytic": 2.7153889692321798e-08,
+      "max_pop_error_exact": 5.354681727048893e-06,
+      "terminal_rms": 4.960395390152406e-06,
+      "phase_aligned_error_final": 7.278254257533181e-06,
+      "ess_min": 0.9972097437519767,
+      "ess_median": 0.9992982524880492,
+      "max_output_norm_deviation": 6.661338147750939e-16,
+      "max_raw_block_norm_deviation": 1.040719391998124e-06,
+      "global_phase_alignment": 5.545306275808614e-06
+    }
+  }
+}

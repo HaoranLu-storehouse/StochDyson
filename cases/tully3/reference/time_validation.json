@@ -1,0 +1,122 @@
+{
+  "grid": {
+    "xmin": -56.0,
+    "xmax": 80.0,
+    "nx": 3072,
+    "mass": 2000.0
+  },
+  "initial_state": {
+    "state_index": 0,
+    "x0": -10.0,
+    "p0": 20.0,
+    "sigma": 1.0
+  },
+  "fixed_poisson_rate": 0.2,
+  "maximum_block_intensity": 0.8,
+  "seed": 41,
+  "step_source": "archive_pp0.csv",
+  "step_source_sha256": "78abcee38d45d0e6c782e37fbcccb495553f3b2c267578a0be666d463a3ae934",
+  "reference_dt": 0.25,
+  "end_time": 2000.0,
+  "block_dt_range": [
+    0.3824739843289535,
+    4.0
+  ],
+  "budgets": {
+    "0": {
+      "blocks": 2067,
+      "terminal_wf_rms": 1.3056514270647408,
+      "max_abs_population_error": 0.3085736063890568,
+      "late_pop1_range": [
+        0.284739793910365,
+        0.71456612050088
+      ],
+      "peak_spacing_late": 15.75,
+      "ess_min": null,
+      "ess_median": null,
+      "early_ess_min": null,
+      "max_abs_block_norm_error": 0.011147355604488762,
+      "interpolation_checks": {
+        "groups": 0,
+        "fallback": 0,
+        "max_weighted_check_error": 0.0
+      }
+    },
+    "10": {
+      "blocks": 2067,
+      "terminal_wf_rms": 0.011260404569541358,
+      "max_abs_population_error": 0.0018819259629871965,
+      "late_pop1_range": [
+        0.5013733707382121,
+        0.5557409195979547
+      ],
+      "peak_spacing_late": 5.25,
+      "ess_min": 0.4093504700596971,
+      "ess_median": 0.9999998394970596,
+      "early_ess_min": 0.4093504700596971,
+      "max_abs_block_norm_error": 0.0014843931961550094,
+      "interpolation_checks": {
+        "groups": 0,
+        "fallback": 0,
+        "max_weighted_check_error": 0.0
+      }
+    },
+    "100": {
+      "blocks": 2067,
+      "terminal_wf_rms": 0.003490026283749304,
+      "max_abs_population_error": 0.0004748108310164145,
+      "late_pop1_range": [
+        0.5013755367932203,
+        0.5536432439121033
+      ],
+      "peak_spacing_late": 3.0,
+      "ess_min": 0.6107733938536104,
+      "ess_median": 0.9999442556979169,
+      "early_ess_min": 0.6107733938536104,
+      "max_abs_block_norm_error": 0.0004556179061603327,
+      "interpolation_checks": {
+        "groups": 2051,
+        "fallback": 0,
+        "max_weighted_check_error": 1.998081149522684e-12
+      }
+    },
+    "200": {
+      "blocks": 2067,
+      "terminal_wf_rms": 0.002284433694504568,
+      "max_abs_population_error": 0.0003049031425303994,
+      "late_pop1_range": [
+        0.5013738068073237,
+        0.5542755624040391
+      ],
+      "peak_spacing_late": 1.875,
+      "ess_min": 0.681190296187639,
+      "ess_median": 0.999938318521547,
+      "early_ess_min": 0.681190296187639,
+      "max_abs_block_norm_error": 0.00026258148616409294,
+      "interpolation_checks": {
+        "groups": 2067,
+        "fallback": 0,
+        "max_weighted_check_error": 1.9947599483553515e-12
+      }
+    },
+    "400": {
+      "blocks": 2067,
+      "terminal_wf_rms": 0.0015550150946031667,
+      "max_abs_population_error": 0.00021746085512730495,
+      "late_pop1_range": [
+        0.5013808301908523,
+        0.5541730894082669
+      ],
+      "peak_spacing_late": 5.625,
+      "ess_min": 0.7080179630428419,
+      "ess_median": 0.9999304834929102,
+      "early_ess_min": 0.7080179630428419,
+      "max_abs_block_norm_error": 0.0001747248939645285,
+      "interpolation_checks": {
+        "groups": 2067,
+        "fallback": 0,
+        "max_weighted_check_error": 1.991110611612504e-12
+      }
+    }
+  }
+}

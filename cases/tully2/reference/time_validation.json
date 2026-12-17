@@ -1,0 +1,85 @@
+{
+  "exact": {
+    "settings": {
+      "model": {
+        "kind": "tully2",
+        "parameters": {
+          "A": 0.1,
+          "B": 0.28,
+          "C": 0.015,
+          "D": 0.06,
+          "E0": 0.05
+        }
+      },
+      "grid": {
+        "xmin": -56.0,
+        "xmax": 80.0,
+        "nx": 3072,
+        "mass": 2000.0
+      },
+      "initial_state": {
+        "state_index": 0,
+        "x0": -10.0,
+        "p0": 20.0,
+        "sigma": 0.704
+      },
+      "algorithm": {
+        "mu_target": 0.3,
+        "dt_min": 0.5,
+        "dt_max": 8.0,
+        "scale": 6.0,
+        "floor": 0.0,
+        "clip_min": 1e-05,
+        "clip_max": 0.2,
+        "sampling_rate_policy": "operator_bound",
+        "rate_bound_safety": 1.0,
+        "gap_refine": true,
+        "eta_threshold": 0.2,
+        "refine_factor": 0.5,
+        "ntraj_hi": 400,
+        "ess_threshold": 0.6,
+        "resampling_enabled": true,
+        "base_edges": [],
+        "normalize_block_output": true
+      }
+    },
+    "old_box_edge_probability": 7.003826756478723e-26,
+    "production_edge_probability": 3.327550439016194e-26,
+    "control_edge_probability": 2.5609657287383133e-26,
+    "max_old_minus_refined": [
+      0.0,
+      7.034447143672296e-07,
+      7.03444036381784e-07,
+      1.7501597415758852e-06,
+      1.9657324905608675e-06,
+      9.394707234378075e-13
+    ],
+    "max_independent_refinement_change": [
+      0.0,
+      1.758551840813638e-07,
+      1.7586169498429172e-07,
+      4.3753847300820325e-07,
+      4.914325619775894e-07,
+      1.121014392424513e-11
+    ]
+  },
+  "pp400": {
+    "blocks": 543,
+    "terminal_wf_rms": 3.768834968537373e-05,
+    "pop_max_error": 1.248863488262364e-05,
+    "rate_range": [
+      0.014999993896485616,
+      0.08670418875565375
+    ],
+    "block_range": [
+      1.7300202233910977,
+      8.0
+    ],
+    "interpolation_checks": {
+      "groups": 543,
+      "fallback": 0,
+      "max_weighted_check_error": 1.7232871139804733e-12
+    },
+    "seed": 41220
+  }
+}

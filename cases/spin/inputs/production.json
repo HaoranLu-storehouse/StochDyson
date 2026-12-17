@@ -1,0 +1,42 @@
+{
+  "grid": {
+    "xmin": -10.0,
+    "xmax": 10.0,
+    "nx": 1600,
+    "mass": 2000.0
+  },
+  "blocks": 1000,
+  "time_end": 50.0,
+  "reference_dt": 0.0125,
+  "algorithm": {
+    "mu_target": 0.3,
+    "dt_min": 0.01,
+    "dt_max": 0.05,
+    "scale": 6.0,
+    "floor": 0.0,
+    "clip_min": 1e-06,
+    "clip_max": 0.4,
+    "ntraj_hi": [
+      0,
+      10,
+      100,
+      200,
+      400
+    ],
+    "gap_refine": false,
+    "eta_threshold": 0.2,
+    "refine_factor": 0.5,
+    "ess_threshold": 0.6,
+    "resampling_enabled": false,
+    "normalize_block_output": true
+  },
+  "seed": 12345,
+  "model_parameters": {
+    "initial_sigma": 0.71,
+    "curvature": 0.9999999999999993,
+    "mass": 2000.0,
+    "spin_gap": 1.0,
+    "spin_coupling": 0.25,
+    "nuclear_frequency": 0.02236067977499789
+  }
+}
