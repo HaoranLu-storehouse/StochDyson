@@ -1,0 +1,184 @@
+# Cr(CO)5 2-mode / 3-state linear vibronic coupling model
+# Latest 2D YAML for the current parallel Poisson code
+# Notes:
+#   - x := mode 2 (tuning / relaxation coordinate)
+#   - y := mode 1 (branching / coupling coordinate)
+#   - energies in the NPZ are Hartree
+#   - time is in atomic units (1 fs = 41.3413745758 a.u.)
+#   - CAP is explicitly disabled in this input
+#   - The 2D NPZ grid must match the simulation grid exactly
+
+# Spatial intervals, masses, and node counts for the Fourier grid.
+grid:
+  # Lower bound of the first spatial interval.
+  xmin: -30.0
+  # Excluded upper bound of the first spatial interval.
+  xmax: 30.0
+  # Number of first-axis nodes, excluding the upper endpoint.
+  nx: 600
+  # Lower bound of the second spatial interval.
+  ymin: -20.0
+  # Excluded upper bound of the second spatial interval.
+  ymax: 20.0
+  # Number of second-axis nodes, excluding the upper endpoint.
+  ny: 400
+  # Mass or effective mass for the first nuclear coordinate.
+  mx: 2109.4097865106974
+  # Mass or effective mass for the second nuclear coordinate.
+  my: 2109.4097865106974
+
+# Electronic launch state and nuclear Gaussian parameters.
+initial_state:
+  # The published model initializes the second diabatic state.
+  # Zero-based electronic state on which the nuclear packet is launched.
+  state_index: 1
+  # Center of the initial Gaussian along the first coordinate.
+  x0: 14.3514
+  # Center of the initial Gaussian along the second coordinate.
+  y0: 0.0
+  # Initial first-axis momentum in atomic units.
+  px0: 0.0
+  # Initial second-axis momentum in atomic units.
+  py0: 0.0
+  # Initial Gaussian amplitude width along the first coordinate.
+  sigma_x: 0.64856
+  # Initial Gaussian amplitude width along the second coordinate.
+  sigma_y: 0.63654
+
+# Total propagation time, seed, and method selection.
+simulation:
+  # 1000 fs = 41341.3745758 a.u.
+  # Final propagation time in atomic units.
+  tmax: 41341.3745758
+  # Initialization seed for NumPy random streams.
+  seed: 12345
+  # Generate Poissonized trajectories when true.
+  run_poisson: true
+  # Generate the deterministic reference for this run.
+  compute_exact: true
+  # Nominal symmetric split-operator step of the deterministic reference, in atomic units.
+  exact_dt: 10.0
+
+# Physical Hamiltonian, basis or potential table, and its parameters.
+model:
+  # Model builder used to construct the diabatic potential.
+  kind: external_2d_multistate
+  # Input potential file relative to this YAML.
+  path: ./crco5_lvcm_2d.npz
+  # Storage format of the input potential, such as CSV or NPZ.
+  format: npz
+  # Number of diabatic electronic states.
+  nstates: 3
+  # Map the physical input quantities to column names or array keys.
+  columns:
+    # Name of the first coordinate array or column in the input potential table.
+    x: x
+    # Name of the second coordinate array in the input potential archive.
+    y: y
+    # Potential arrays listed in electronic-state order.
+    diagonal: [V11, V22, V33]
+    # Zero-based endpoint indices and the input column or array for each coupling.
+    couplings:
+      - [0, 1, V12]
+      - [0, 2, V13]
+      - [1, 2, V23]
+
+# Rate controller, time blocking, and stochastic sampling settings.
+algorithm:
+  # Target block intensity, equal to a proposed rate times the block duration.
+  mu_target: 0.05
+  # Smallest requested propagation block, in atomic time units.
+  dt_min: 0.5
+  # Largest permitted propagation block, in atomic time units.
+  dt_max: 4
+  # Multiplier in the proposal-rate rule.
+  scale: 0.5
+  # Additive lower offset of the unbounded proposal-rate rule.
+  floor: 0.02
+  # Lower requested Poisson rate in inverse atomic time units.
+  clip_min: 1.0e-3
+  # Upper requested Poisson rate in inverse atomic time units.
+  clip_max: 0.4
+  # Enable the optional gap-dependent block refinement.
+  gap_refine: false
+  # Energy-gap scale used in the gap-dependent block refinement.
+  gap_threshold: 2.0e-3
+  # Refine if the raw proposal rate divided by the expected gap exceeds this value.
+  eta_threshold: 0.20
+  # Multiplier used to shorten a block when the refinement condition is met.
+  refine_factor: 0.5
+  # Number of conditional higher-order paths drawn per block.
+  ntraj_hi: 400
+  # Fraction of the path budget below which resampling may be used.
+  ess_threshold: 0.75
+  # Permit systematic resampling when the configured ESS criterion is met.
+  resampling_enabled: false
+  # Diabatic coupling edges included in the deterministic reference.
+  base_edges: []
+
+
+# Electronic, spatial, and optional radial integration channels.
+channels:
+  # Coordinate dividing the reflected and transmitted spatial regions.
+  x_divider: 0.0
+  # Named annular masks used for optional two-dimensional population diagnostics.
+  radial_regions:
+    - name: fc_region
+      # Origin of the radial coordinate used by the mask.
+      center: [14.3514, 0.0]
+      # Inner radius of the region.
+      r_min: 0.0
+      # Outer radius of the region.
+      r_max: 2.5
+    - name: jt_region
+      # Origin of the radial coordinate used by the mask.
+      center: [0.0, 0.0]
+      # Inner radius of the region.
+      r_min: 0.0
+      # Outer radius of the region.
+      r_max: 1.75
+    - name: state1_valley
+      # Origin of the radial coordinate used by the mask.
+      center: [2.542635658914729, 0.0]
+      # Inner radius of the region.
+      r_min: 0.0
+      # Outer radius of the region.
+      r_max: 1.5
+    - name: state2_valley
+      # Origin of the radial coordinate used by the mask.
+      center: [-2.542635658914729, 0.0]
+      # Inner radius of the region.
+      r_min: 0.0
+      # Outer radius of the region.
+      r_max: 1.5
+
+# Complex absorbing-potential settings for boundary damping.
+cap:
+  # Apply the absorbing potential when true.
+  enabled: false
+
+# Diagnostic and reference-comparison controls.
+analysis:
+  # Propagate and compare a deterministic companion at the sampled block boundaries.
+  wavefunction_error_tracking: true
+  # Number of path batches used for the optional variance estimate.
+  variance_batches: 4
+  # Number of optional independent variance runs using the saved block schedule.
+  paper_variance_replicas: 0
+  # Higher-order paths per block in each optional variance replicate.
+  paper_variance_ntraj_hi: 0
+
+# Names and locations for numerical results and potential previews.
+output:
+  # Output directory resolved against this YAML file.
+  directory: ./PP400
+  # Common stem for the trajectory output files.
+  prefix: crco5_lvcm
+  # Write the potential line cuts used to inspect the model.
+  export_preview_csv: true
+  # Type of model preview written to CSV.
+  preview_mode: cuts
+  # Second-axis positions at which fixed-coordinate cuts are requested.
+  preview_y_values: [0.0]
+  # First-axis positions at which fixed-coordinate cuts are requested.
+  preview_x_values: [14.3514, 2.542635658914729, 0.0, -2.542635658914729]
