@@ -1,0 +1,70 @@
+{
+  "tully1": {
+    "rows": 98,
+    "max_abs_difference": 0.0
+  },
+  "tully2": {
+    "rows": 98,
+    "max_abs_difference": 0.0
+  },
+  "tully3": {
+    "rows": 98,
+    "max_abs_difference": 0.0
+  },
+  "rabi_exact": {
+    "rows": 4000,
+    "max_abs_difference": 0.0
+  },
+  "rabi_poisson_v1": {
+    "rows": 3451,
+    "max_abs_difference": 0.0
+  },
+  "crco5": {
+    "rows": 12999,
+    "max_abs_difference": 0.0
+  },
+  "figure5_L0": {
+    "rows": 200,
+    "max_abs_difference": 0.0
+  },
+  "figure5_L16": {
+    "rows": 200,
+    "max_abs_difference": 0.0
+  },
+  "figure5_L32": {
+    "rows": 200,
+    "max_abs_difference": 0.0
+  },
+  "figure5_L48": {
+    "rows": 200,
+    "max_abs_difference": 0.0
+  },
+  "figure5_L64": {
+    "rows": 200,
+    "max_abs_difference": 4.979999745913233e-10
+  },
+  "figure5_timing": {
+    "rows": 30,
+    "max_abs_difference": 0.0
+  },
+  "figure_s2_L0": {
+    "rows": 200,
+    "max_abs_difference": 0.0,
+    "production_rows": 201,
+    "population_rms": 0.003120279214524735,
+    "population_max_abs": 0.004641620490843101,
+    "terminal_cumulative_wavefunction_rms": 0.13650892150966928
+  },
+  "figure_s2_timing": {
+    "rows": 6,
+    "max_abs_difference": 0.0
+  },
+  "figure_s3_mse": {
+    "rows": 4,
+    "max_abs_difference": 0.0
+  },
+  "figure_s2_matrix": {
+    "rows": 801,
+    "max_abs_difference": 9.305781891221561e-25
+  }
+}
