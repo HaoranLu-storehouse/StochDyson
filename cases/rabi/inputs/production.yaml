@@ -1,0 +1,96 @@
+# Spatial intervals, masses, and node counts for the Fourier grid.
+grid:
+  # Lower bound of the first spatial interval.
+  xmin: -40.0
+  # Excluded upper bound of the first spatial interval.
+  xmax: 40.0
+  # Number of first-axis nodes, excluding the upper endpoint.
+  nx: 800
+  # Nuclear mass in electron masses for a one-dimensional grid.
+  mass: 1.0
+# Electronic launch state and nuclear Gaussian parameters.
+initial_state:
+  # Zero-based electronic state on which the nuclear packet is launched.
+  state_index: 0
+  # Center of the initial Gaussian along the first coordinate.
+  x0: 6.0
+  # Mean initial momentum of the one-dimensional packet in atomic units.
+  p0: 0.0
+  # Width parameter of the initial Gaussian amplitude on the one-dimensional grid.
+  sigma: 0.7071067811865475
+# Total propagation time, seed, and method selection.
+simulation:
+  # Final propagation time in atomic units.
+  tmax: 20.0
+  # Initialization seed for NumPy random streams.
+  seed: 12345
+  # Generate the deterministic reference for this run.
+  compute_exact: true
+  # Nominal symmetric split-operator step of the deterministic reference, in atomic units.
+  exact_dt: 0.005
+# Physical Hamiltonian, basis or potential table, and its parameters.
+model:
+  # Model builder used to construct the diabatic potential.
+  kind: external_1d_two_state
+  # Input potential file relative to this YAML.
+  path: ./poisson_paper_rabi_model_pes.csv
+  # Storage format of the input potential, such as CSV or NPZ.
+  format: csv
+  # Interpolation rule for evaluating tabulated potentials at grid nodes.
+  interpolation: linear
+  # Map the physical input quantities to column names or array keys.
+  columns:
+    # Name of the first coordinate array or column in the input potential table.
+    x: x
+    # Input column containing the first diabatic potential.
+    V11: V11
+    # Input column containing the second diabatic potential.
+    V22: V22
+    # Input column containing the off-diagonal diabatic coupling.
+    V12: V12
+# Rate controller, time blocking, and stochastic sampling settings.
+algorithm:
+  # Target block intensity, equal to a proposed rate times the block duration.
+  mu_target: 0.01
+  # Smallest requested propagation block, in atomic time units.
+  dt_min: 0.005
+  # Largest permitted propagation block, in atomic time units.
+  dt_max: 0.01
+  # Multiplier in the proposal-rate rule.
+  scale: 0.25
+  # Additive lower offset of the unbounded proposal-rate rule.
+  floor: 0.0
+  # Lower requested Poisson rate in inverse atomic time units.
+  clip_min: 0.0001
+  # Upper requested Poisson rate in inverse atomic time units.
+  clip_max: 10.0
+  # Enable the optional gap-dependent block refinement.
+  gap_refine: true
+  # Energy-gap scale used in the gap-dependent block refinement.
+  gap_threshold: 4.0
+  # Refine if the raw proposal rate divided by the expected gap exceeds this value.
+  eta_threshold: 0.5
+  # Multiplier used to shorten a block when the refinement condition is met.
+  refine_factor: 0.5
+  # Number of conditional higher-order paths drawn per block.
+  ntraj_hi: 400
+  # Fraction of the path budget below which resampling may be used.
+  ess_threshold: 0.5
+  # Permit systematic resampling when the configured ESS criterion is met.
+  resampling_enabled: false
+# Diagnostic and reference-comparison controls.
+analysis:
+  # Coordinate dividing the reflected and transmitted spatial regions.
+  x_divider: 0.0
+  # Number of path batches used for the optional variance estimate.
+  variance_batches: 8
+  # Number of optional independent variance runs using the saved block schedule.
+  paper_variance_replicas: 0
+  # Higher-order paths per block in each optional variance replicate.
+  paper_variance_ntraj_hi: 0
+# Names and locations for numerical results and potential previews.
+output:
+  # Output directory resolved against this YAML file.
+  directory: ./PES_0.428133
+  # Common stem for the trajectory output files.
+  prefix: poisson_paper_rabi_model

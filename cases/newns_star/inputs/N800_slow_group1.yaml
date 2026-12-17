@@ -1,0 +1,76 @@
+# Physical Hamiltonian, basis or potential table, and its parameters.
+model:
+  # Number of discretized metal levels.
+  nmetal: 800
+  # Number of retained oscillator states per electronic channel.
+  nbasis: 192
+  # Convention for converting model parameters into molecular–metal couplings.
+  coupling_mode: wide_band_gamma
+  # Convention used for placing the metallic energy levels.
+  metal_grid: midpoint
+  # Physical model parameters, including oscillator and continuum settings.
+  parameters:
+    # Descriptive name stored in run metadata.
+    benchmark_name: modified_slow_Newns_Anderson
+    # Alternative nuclear mass in electron masses.
+    mass_au: 2000.0
+    # Alternative neutral oscillator frequency in atomic units.
+    omega_au: 0.0002
+    # Alternative equilibrium displacement in bohr.
+    x0_bohr: 20.6097
+    # Alternative molecular energy offset in Hartree.
+    epsilon0_au: -0.0038
+    # Explicit lower metallic-band energy in Hartree.
+    band_min_au: -0.1
+    # Explicit upper metallic-band energy in Hartree.
+    band_max_au: 0.1
+    # Hybridization or kernel strength in Hartree, as defined by the model.
+    gamma_au: 0.0004
+# Numerical settings for the active-space and residual Dyson propagation.
+hybrid:
+  # Final time in femtoseconds.
+  tmax_fs: 200.0
+  # Length of a propagation block in femtoseconds.
+  block_fs: 0.1
+  # Interval between recorded time points in femtoseconds.
+  output_fs: 1.0
+  # Number of metal levels selected into the active space.
+  active_L: 16
+  # Block integrator selected by the YAML input.
+  propagation_mode: strict_dyson_poisson
+  # Number of independently propagated stochastic ensembles.
+  groups: 1
+  # Number of block replicas within each independent group.
+  replicas_per_group: 1
+  # Fixed first-order sample count when greater than zero.
+  first_order_samples: 0
+  # Multiplier used with the residual level count to set the first-order budget.
+  first_order_samples_per_residual: 1.0
+  # Sampling or direct summation policy for the first-order channels.
+  first_order_channel_mode: sampled_channels
+  # Number of strata used to sample the single-insertion times.
+  time_quadrature_order: 2
+  # Number of higher-order histories drawn per replica.
+  high_order_samples: 4
+  # Dimensionless intensity of the conditional count distribution.
+  high_order_mu: 0.7
+  # Proposal policy used for the higher-order residual couplings.
+  high_order_channel_mode: conditional_star
+  # Choice of weights used to propose the residual channels.
+  probability_mode: detuning
+  # Fraction of the proposal probability reserved for the uniform component.
+  probability_uniform_mix: 0.05
+  # Energy width of the detuning envelope in eV.
+  probability_broadening_ev: 0.15
+  # Initialization seed for NumPy random streams.
+  seed: 20260811
+  # Tolerance used to select the Chebyshev truncation order.
+  cheb_tol: 1.0e-10
+# Controls for adjusting and recording Poisson rates and block intensities.
+poisson_diagnostics:
+  # Converts residual interaction strength into a proposed event rate.
+  lambda_scale: 8.0
+  # Lower bound of the realized dimensionless intensity.
+  mu_min: 0.01
+  # Upper bound of the realized dimensionless intensity.
+  mu_max: 0.8

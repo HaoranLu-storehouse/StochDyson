@@ -1,0 +1,10 @@
+{
+  "N": 24,
+  "K": 64,
+  "time_fs": 5.0,
+  "phase_aligned_wavefunction_error": 1.0403069113712113e-15,
+  "absolute_l2_error": 2.027901113444374e-15,
+  "norm_expm": 1.0,
+  "norm_structured_cheb": 0.9999999999999967,
+  "cheb_max_order": 55
+}

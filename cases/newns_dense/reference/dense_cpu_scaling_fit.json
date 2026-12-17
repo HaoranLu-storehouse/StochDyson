@@ -1,0 +1,7 @@
+{
+  "linear_slope_s_per_state": 0.0059713361686918156,
+  "linear_intercept_s": 0.41363982526842136,
+  "linear_R2": 0.9937057575594956,
+  "loglog_exponent": 0.9709340503824027,
+  "timing_window_fs": 2.0
+}
